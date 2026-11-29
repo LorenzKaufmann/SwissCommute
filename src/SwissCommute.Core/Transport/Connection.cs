@@ -10,4 +10,21 @@ public sealed record Connection(
     string? Line)
 {
     public DateTimeOffset? ExpectedDeparture => PlannedDeparture + Delay;
+
+    public DelayStatus GetDelayStatus(TimeSpan delayThreshold)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(delayThreshold, TimeSpan.Zero);
+
+        if(!Delay.HasValue)
+        {
+            return DelayStatus.Unknown;
+        }
+
+        if(Delay > delayThreshold)
+        {
+            return DelayStatus.Delayed;
+        }
+
+        return DelayStatus.OnTime;
+    }
 }
