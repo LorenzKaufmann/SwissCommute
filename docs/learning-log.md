@@ -481,3 +481,29 @@ Tests see internals via `InternalsVisibleTo`.
 - Logging (structured, ILogger<T>): 🟡
 - xUnit advanced (Theory, MemberData, serialization, discovery): 🟢
 - Visibility (internal, InternalsVisibleTo, accessibility rules): 🟢
+
+## Step 8a – Delay status evaluation
+
+**Topics:** TDD (Red → Green → Refactor), equivalence classes, boundary values, triangulation, mutation testing, type design, enum defaults, generic constraints, ADR writing
+
+| Question / topic | Lorenz's answer | Assessment |
+|---|---|---|
+| Type for a recurring departure time | First `DateTimeOffset` ("more info is better") | 🟡 A type should express exactly the meaning (`TimeOnly`); a fixed offset breaks with DST. Revisit in 8b. |
+| Matching the user's connection | "Closest to the requested time" → then planned departure | 🟢 after discussion: identity = planned departure, exact match; no match is its own state (fail loudly). |
+| What is an equivalence class? | Did not know → applied it correctly (null / ≤ threshold / > threshold) | 🟢 |
+| `default` of an enum | "The first value" → "the value 0; the first only without explicit values" | 🟢 Secured with `Unknown = 0`. |
+| Is a compile error "red"? | "Only if the test is correct and just the implementation is missing" | 🟢 |
+| TDD discipline | Implemented all branches at once at first, then reverted to a minimal implementation | 🟢 Understood "only as much code as the current test needs". |
+| Expected values in tests | Used `default(DelayStatus)` as expected value | 🟢 after review: expected values are explicit. |
+| Why test a case that is green immediately? | Answered with the table of wrong implementations | 🟢 Each case guards against a specific wrong implementation. |
+| Triangulation | Found `(10, 9)` → `(10, 10)` to catch a hard-coded threshold | 🟢 |
+| Mutation check `>` → `>=` | Predicted correctly: `(5,5)` and `(10,10)` turn red | 🟢 |
+| Exception type and test | `ArgumentOutOfRangeException`, `Assert.Throws`, `ParamName` | 🟢 First wanted to check `Message` (fragile, localized) → `ParamName`. |
+| `ThrowIfNegative` vs `ThrowIfLessThan` for `TimeSpan` | `INumberBase<T>` not implemented, `IComparable<T>` is | 🟢 Generic constraints decide, not "simple type vs object". |
+| Guard position | "First, otherwise null returns Unknown instead of throwing" | 🟢 Pinned by a test with `Delay = null`. |
+| Interview: method on `Connection`? | "Data lives there; extract once the rule grows or needs dependencies" | 🟢 Term to use: Information Expert (GRASP). |
+| Interview: how do you know the tests are good? | TDD, mutation testing, equivalence classes, boundaries, triangulation example | 🟢 Strong answer. |
+| Interview: `TimeSpan` without default? | First "developer might not know they can pass a value" → "diverging defaults" | 🟢 after second attempt: the type carries the unit; single source of truth in configuration. |
+| ADR 007 | Three iterations, from thin to complete | 🟢 Mixed up delay and threshold in the first draft; alternatives and safeguards added later. |
+
+**Open points to revisit:** `TimeOnly` vs `DateTimeOffset` for the route (8b), C# naming conventions (PascalCase enum values, `if (` spacing → `.editorconfig`), always state *why* for each test case.
