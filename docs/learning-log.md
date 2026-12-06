@@ -385,7 +385,6 @@ crashed with a NullReferenceException inside the validation rule → data from o
 - Git: rebase --onto, add -p, merge methods: Status 🟡
 - TDD (repetition): Status 🟢
 
-
 ## 2026-11-15 – Step 6: Pull request for the transport client
 
 ### Learned by doing
@@ -482,7 +481,7 @@ Tests see internals via `InternalsVisibleTo`.
 - xUnit advanced (Theory, MemberData, serialization, discovery): 🟢
 - Visibility (internal, InternalsVisibleTo, accessibility rules): 🟢
 
-## Step 8a – Delay status evaluation
+## 2026-11-29 – Step 8a: Delay status evaluation
 
 **Topics:** TDD (Red → Green → Refactor), equivalence classes, boundary values, triangulation, mutation testing, type design, enum defaults, generic constraints, ADR writing
 
@@ -507,3 +506,35 @@ Tests see internals via `InternalsVisibleTo`.
 | ADR 007 | Three iterations, from thin to complete | 🟢 Mixed up delay and threshold in the first draft; alternatives and safeguards added later. |
 
 **Open points to revisit:** `TimeOnly` vs `DateTimeOffset` for the route (8b), C# naming conventions (PascalCase enum values, `if (` spacing → `.editorconfig`), always state *why* for each test case.
+
+## 2026-11-29 / 12-06 – Step 8b: Route and connection matching
+
+**Topics:** TDD test ordering, value equality of records, time zones and DST, triangulation, mutation testing, test design (one difference per test, no logic in tests), refactoring
+
+| Question / topic | Lorenz's answer | Assessment |
+|---|---|---|
+| Fields of a route | First included `Delay` and arrival → only stations + departure | 🟢 Route = recurring habit, connection = concrete train today. |
+| `class` with primary constructor vs `record` | Used a `class` | 🟢 after review: class parameters are not properties; records generate properties and value equality. |
+| `TimeOnly` for the route | "Repeats daily; a fixed offset is wrong half the year" | 🟢 |
+| Where does `Matches` live? | First `Connection` ("knows all routes") → `route.Matches(connection)` | 🟢 after review: Information Expert applied correctly the second time. |
+| No match | First "the user is between stations" / "take the nearest one" → `null` = not in the response | 🟢 Normal case, no exception; never guess another train. |
+| Two matches | First wanted to add the line → `FirstOrDefault` (YAGNI) | 🟢 Weighed the costs: line is nullable, can be renamed. |
+| Ignoring seconds | First `IComparable` → compare `Hour` and `Minute` in `Matches` | 🟢 One place, covers both sides, no data lost. |
+| Where does the Swiss time zone live? | First "in Infrastructure, accessible to Core" | 🟢 after review: Core cannot reference Infrastructure; shared code lives in Core. |
+| TDD test order | Started with several `true` cases at once | 🟢 Learned: pick the next test that forces the next smallest change; `true` cases alone force nothing. |
+| Logic in tests | Derived the route time from the connection in Arrange | 🟢 One difference per test, everything else from the helpers. |
+| Mutation check with `LocalDateTime` | Test turned red because of an exception | 🟢 Always read the failure message; `LocalDateTime` depends on the machine. |
+| Triangulation for time zones | UTC case vs summer case | 🟢 A fixed `+01:00` passes in November and fails in July. |
+| ADR 008 | Several iterations; mixed up "no match" behaviour, the reason for `SwissTime` in Core and "point in time" vs "wall-clock time" at first | 🟢 Final version complete with seven decisions, alternatives and safeguards. |
+| Refactoring | Removed the duplicated time zone from Infrastructure, relied on existing tests and verified them with a mutation check | 🟢 |
+
+**Repetition (one week later):**
+
+| Question / topic | Lorenz's answer | Assessment |
+|---|---|---|
+| `==` on records vs classes | "Records compare all properties, classes the reference; stations by ID because names can differ" | 🟢 (was 🔴) |
+| Why convert the connection, not the route? | Needed the "station board" picture: route = habit, connection = concrete train; translate the board into the user's clock | 🟢 after a longer discussion. Key: instant → wall clock is always unique; wall clock → instant has 0 or 2 results on DST days. |
+| Why two delay tests? | A: our delayed train is still ours. B: an earlier delayed train arriving at our time is not ours | 🟢 Each test catches a different mistake; one method or two is only organisation. |
+| Own finding: waiting time across the DST switch | "At 01:50 in March, a train at 03:00 looks like a one-hour wait, but it is 20 minutes" | 🟢 Rule: calculate with points in time, display in local time (relevant for 8c). |
+
+**Open points to revisit:** DST asymmetry in own words without help, "calculate with points in time, display in local time" in 8c.
