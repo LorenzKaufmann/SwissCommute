@@ -9,8 +9,6 @@ namespace SwissCommute.Infrastructure.Transport;
 
 internal sealed class TransportApiClient(HttpClient httpClient, ILogger<TransportApiClient> logger) : ITransportClient
 {
-    private static readonly TimeZoneInfo SwissTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Europe/Zurich");
-
     public async Task<IReadOnlyList<Station>> SearchStationsAsync(string query, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(query);
@@ -43,7 +41,7 @@ internal sealed class TransportApiClient(HttpClient httpClient, ILogger<Transpor
         ArgumentException.ThrowIfNullOrWhiteSpace(fromStationId);
         ArgumentException.ThrowIfNullOrWhiteSpace(toStationId);
 
-        DateTimeOffset swissDeparture = TimeZoneInfo.ConvertTime(departure, SwissTimeZone);
+        DateTimeOffset swissDeparture = SwissTime.ToSwissTime(departure);
         string escapedFromStationId = Uri.EscapeDataString(fromStationId);
         string escapedToStationId = Uri.EscapeDataString(toStationId);
         string swissDepartureDate = swissDeparture.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
