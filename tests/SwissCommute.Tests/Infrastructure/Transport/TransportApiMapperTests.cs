@@ -76,7 +76,7 @@ public sealed class TransportApiMapperTests
         Assert.NotNull(connection);
         Assert.Equal(FromStationId, connection.From.Id);
         Assert.Equal(FromStationName, connection.From.Name);
-        Assert.Equal(TimeSpan.FromMinutes(FromDelayMinutes), connection.Delay);
+        Assert.Equal(TimeSpan.FromMinutes(FromDelayMinutes), connection.DepartureDelay);
         Assert.Equal(FromPlannedDeparture, connection.PlannedDeparture);
         Assert.Equal(FromPlatform, connection.Platform);
         Assert.Equal(ToStationId, connection.To.Id);
@@ -90,19 +90,19 @@ public sealed class TransportApiMapperTests
     [InlineData(null, null)]   // no real-time data: must stay null
     [InlineData(0, 0)]         // on time: must become TimeSpan.Zero, NOT null
     [InlineData(3, 3)]         // delayed
-    public void ToConnection_DelayInMinutes_MapsToTimeSpan(int? delayMinutes, int? expectedMinutes)
+    public void ToConnection_DepartureDelayInMinutes_MapsToTimeSpan(int? departureDelayMinutes, int? expectedDepartureMinutes)
     {
         // Arrange
         ConnectionDto validDto = CreateValidConnectionDto();
-        ConnectionDto connectionDto = validDto with { From = validDto.From! with { Delay = delayMinutes } };
-        TimeSpan? expectedDelay = expectedMinutes.HasValue ? TimeSpan.FromMinutes(expectedMinutes.Value) : null;
+        ConnectionDto connectionDto = validDto with { From = validDto.From! with { Delay = departureDelayMinutes } };
+        TimeSpan? expectedDepartureDelay = expectedDepartureMinutes.HasValue ? TimeSpan.FromMinutes(expectedDepartureMinutes.Value) : null;
 
         // Act
         Connection? connection = TransportApiMapper.ToConnection(connectionDto);
 
         // Assert
         Assert.NotNull(connection);
-        Assert.Equal(expectedDelay, connection.Delay);
+        Assert.Equal(expectedDepartureDelay, connection.DepartureDelay);
     }
 
     [Theory]

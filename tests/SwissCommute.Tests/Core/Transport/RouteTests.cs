@@ -14,7 +14,7 @@ public sealed class RouteTests
     [InlineData("2026-07-15T07:19:01+02:00", 0)]
     [InlineData("2026-11-30T06:19:01+00:00", 0)]
     [InlineData("2026-11-30T06:19:01+00:00", 2)]
-    public void Matches_SameSwissMinute_ReturnsTrue(string connectionDeparture, int delayMinutes)
+    public void Matches_SameSwissMinute_ReturnsTrue(string connectionDeparture, int departureDelayMinutes)
     {
         // Arrange
         Route route = CreateValidRoute() with 
@@ -25,7 +25,7 @@ public sealed class RouteTests
         Connection connection = CreateValidConnection() with 
         { 
             PlannedDeparture = requestedConnectionDeparture, 
-            Delay = TimeSpan.FromMinutes(delayMinutes) 
+            DepartureDelay = TimeSpan.FromMinutes(departureDelayMinutes) 
         };
 
         // Act
@@ -39,7 +39,7 @@ public sealed class RouteTests
     [InlineData("2026-11-30T07:20:22+01:00", 0)]
     [InlineData("2026-11-30T07:18:22+01:00", 0)]
     [InlineData("2026-11-30T06:17:01+00:00", 2)]
-    public void Matches_DifferentSwissMinute_ReturnsFalse(string connectionDeparture, int delayMinutes)
+    public void Matches_DifferentSwissMinute_ReturnsFalse(string connectionDeparture, int departureDelayMinutes)
     {
         // Arrange
         Route route = CreateValidRoute() with
@@ -50,7 +50,7 @@ public sealed class RouteTests
         Connection connection = CreateValidConnection() with
         {
             PlannedDeparture = requestedConnectionDeparture,
-            Delay = TimeSpan.FromMinutes(delayMinutes)
+            DepartureDelay = TimeSpan.FromMinutes(departureDelayMinutes)
         };
 
         // Act

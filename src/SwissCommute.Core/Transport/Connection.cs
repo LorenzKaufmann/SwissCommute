@@ -5,22 +5,22 @@ public sealed record Connection(
     Station To,
     DateTimeOffset PlannedDeparture,
     DateTimeOffset PlannedArrival,
-    TimeSpan? Delay,
+    TimeSpan? DepartureDelay,
     string? Platform,
     string? Line)
 {
-    public DateTimeOffset? ExpectedDeparture => PlannedDeparture + Delay;
+    public DateTimeOffset? ExpectedDeparture => PlannedDeparture + DepartureDelay;
 
-    public DelayStatus GetDelayStatus(TimeSpan delayThreshold)
+    public DelayStatus GetDepartureDelayStatus(TimeSpan delayThreshold)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(delayThreshold, TimeSpan.Zero);
 
-        if(!Delay.HasValue)
+        if(!DepartureDelay.HasValue)
         {
             return DelayStatus.Unknown;
         }
 
-        if(Delay > delayThreshold)
+        if(DepartureDelay > delayThreshold)
         {
             return DelayStatus.Delayed;
         }

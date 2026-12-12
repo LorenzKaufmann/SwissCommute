@@ -7,31 +7,31 @@ public sealed class ConnectionTests
     private static readonly TimeSpan DelayThreshold = TimeSpan.FromMinutes(5);
 
     [Fact]
-    public void GetDelayStatus_DelayIsNull_ReturnsUnknown()
+    public void GetDepartureDelayStatus_DepartureDelayIsNull_ReturnsUnknown()
     {
         // Arrange
-        DelayStatus expectedDelayStatus = DelayStatus.Unknown;
-        Connection connection = CreateValidConnection() with { Delay = null };
+        DelayStatus expectedDepartureDelayStatus = DelayStatus.Unknown;
+        Connection connection = CreateValidConnection() with { DepartureDelay = null };
 
         // Act
-        DelayStatus delayStatus = connection.GetDelayStatus(DelayThreshold);
+        DelayStatus departureDelayStatus = connection.GetDepartureDelayStatus(DelayThreshold);
 
         // Assert
-        Assert.Equal(expectedDelayStatus, delayStatus);
+        Assert.Equal(expectedDepartureDelayStatus, departureDelayStatus);
     }
 
     [Fact]
-    public void GetDelayStatus_DelayIsZero_ReturnsOnTime()
+    public void GetDepartureDelayStatus_DepartureDelayIsZero_ReturnsOnTime()
     {
         // Arrange
-        DelayStatus expectedDelayStatus = DelayStatus.OnTime;
-        Connection connection = CreateValidConnection() with { Delay = TimeSpan.Zero };
+        DelayStatus expectedDepartureDelayStatus = DelayStatus.OnTime;
+        Connection connection = CreateValidConnection() with { DepartureDelay = TimeSpan.Zero };
 
         // Act
-        DelayStatus delayStatus = connection.GetDelayStatus(DelayThreshold);
+        DelayStatus departureDelayStatus = connection.GetDepartureDelayStatus(DelayThreshold);
 
         // Assert
-        Assert.Equal(expectedDelayStatus, delayStatus);
+        Assert.Equal(expectedDepartureDelayStatus, departureDelayStatus);
     }
 
     [Theory]
@@ -39,28 +39,28 @@ public sealed class ConnectionTests
     [InlineData(5, 5, DelayStatus.OnTime)]
     [InlineData(5, 6, DelayStatus.Delayed)]
     [InlineData(10, 10, DelayStatus.OnTime)]
-    public void GetDelayStatus_DelayAtThresholdBoundary_ReturnsExpectedStatus(int delayThresholdMinutes, int delayMinutes, DelayStatus expectedDelayStatus)
+    public void GetDepartureDelayStatus_DepartureDelayAtThresholdBoundary_ReturnsExpectedStatus(int delayThresholdMinutes, int departureDelayMinutes, DelayStatus expectedDepartureDelayStatus)
     {
         // Arrange
         TimeSpan delayThreshold = TimeSpan.FromMinutes(delayThresholdMinutes);
-        Connection connection = CreateValidConnection() with { Delay = TimeSpan.FromMinutes(delayMinutes) };
+        Connection connection = CreateValidConnection() with { DepartureDelay = TimeSpan.FromMinutes(departureDelayMinutes) };
 
         // Act
-        DelayStatus delayStatus = connection.GetDelayStatus(delayThreshold);
+        DelayStatus departureDelayStatus = connection.GetDepartureDelayStatus(delayThreshold);
 
         // Assert
-        Assert.Equal(expectedDelayStatus, delayStatus);
+        Assert.Equal(expectedDepartureDelayStatus, departureDelayStatus);
     }
 
     [Fact]
-    public void GetDelayStatus_NegativeDelayThreshold_ThrowsArgumentOutOfRangeException()
+    public void GetDepartureDelayStatus_NegativeDelayThreshold_ThrowsArgumentOutOfRangeException()
     {
         // Arrange
         TimeSpan delayThreshold = TimeSpan.FromMinutes(-1);
-        Connection connection = CreateValidConnection() with { Delay = null };
+        Connection connection = CreateValidConnection() with { DepartureDelay = null };
 
         // Act + Assert
-        ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(() => connection.GetDelayStatus(delayThreshold));
+        ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(() => connection.GetDepartureDelayStatus(delayThreshold));
         Assert.Equal("delayThreshold", exception.ParamName);
     }
 
