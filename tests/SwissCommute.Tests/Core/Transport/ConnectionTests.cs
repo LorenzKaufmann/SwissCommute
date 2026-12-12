@@ -7,6 +7,19 @@ public sealed class ConnectionTests
     private static readonly TimeSpan DelayThreshold = TimeSpan.FromMinutes(5);
 
     [Fact]
+    public void ExpectedDeparture_DepartureDelayIsNull_ReturnsNull()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { DepartureDelay = null };
+
+        // Act
+        DateTimeOffset? expectedDeparture = connection.ExpectedDeparture;
+
+        //Assert
+        Assert.Null(expectedDeparture);
+    }
+
+    [Fact]
     public void GetDepartureDelayStatus_DepartureDelayIsNull_ReturnsUnknown()
     {
         // Arrange
