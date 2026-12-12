@@ -41,14 +41,16 @@ internal static class TransportApiMapper
             return null;
         }
 
-        TimeSpan? departureDelayAsTimeSpan = fromCheckpointDto.Delay is int minutes ? TimeSpan.FromMinutes(minutes) : null;
+        TimeSpan? departureDelayAsTimeSpan = fromCheckpointDto.Delay is int departureDelayMinutes ? TimeSpan.FromMinutes(departureDelayMinutes) : null;
+        TimeSpan? arrivalDelayAsTimeSpan = toCheckpointDto.Delay is int arrivalDelayMinutes ? TimeSpan.FromMinutes(arrivalDelayMinutes) : null;
 
         return new Connection(
             fromStation,
             toStation,
             fromCheckpointDto.Departure.Value,
             toCheckpointDto.Arrival.Value,
-            departureDelayAsTimeSpan,
+            DepartureDelay: departureDelayAsTimeSpan,
+            ArrivalDelay: arrivalDelayAsTimeSpan,
             fromCheckpointDto.Platform,
             connectionDto.Products is [var line, ..] ? line : null
             );

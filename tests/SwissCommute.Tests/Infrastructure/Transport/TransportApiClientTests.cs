@@ -43,6 +43,31 @@ public sealed class TransportApiClientTests
     }
 
     [Fact]
+    public async Task GetConnectionsAsync_DepartureDelayedArrivalOnTime_MapsDelaysSeparately()
+    {
+        // Arrange
+        string fromStationId = "8503209";   // Pfäffikon SZ
+        string toStationId = "8503000";     // Zürich HB
+        DateTimeOffset requestedDeparture = new(2026, 12, 12, 12, 0, 0, TimeSpan.FromHours(1));
+        DateTimeOffset expectedDeparture = new(2026, 12, 12, 12, 9, 0, TimeSpan.FromHours(1));
+        DateTimeOffset expectedArrival = new(2026, 12, 12, 12, 42, 0, TimeSpan.FromHours(1));
+        int departureDelayMinutes = 1;
+        int arrivalDelayMinutes = 0;
+        var (apiClient, _) = await CreateClientAsync("connections-departure-delay-only.json");
+
+        // Act
+        IReadOnlyList<Connection> connections = await apiClient.GetConnectionsAsync(fromStationId, toStationId, requestedDeparture);
+
+        // Assert
+        Assert.Equal(4, connections.Count);
+        Connection firstConnection = connections[0];
+        Assert.Equal(TimeSpan.FromMinutes(departureDelayMinutes), firstConnection.DepartureDelay);
+        Assert.Equal(TimeSpan.FromMinutes(arrivalDelayMinutes), firstConnection.ArrivalDelay);
+        Assert.Equal(expectedDeparture, firstConnection.ExpectedDeparture);
+        Assert.Equal(expectedArrival, firstConnection.ExpectedArrival);
+    }
+
+    [Fact]
     public async Task GetConnectionsAsync_RecordedResponse_ReturnsConnections()
     {
         // Arrange

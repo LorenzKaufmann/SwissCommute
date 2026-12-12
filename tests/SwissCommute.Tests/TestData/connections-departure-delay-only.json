@@ -1,0 +1,1892 @@
+{
+  "connections": [
+    {
+      "from": {
+        "station": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        },
+        "arrival": null,
+        "arrivalTimestamp": null,
+        "departure": "2026-12-12T12:08:00+0100",
+        "departureTimestamp": 1797073680,
+        "delay": 1,
+        "platform": "3",
+        "prognosis": {
+          "platform": null,
+          "arrival": null,
+          "departure": "2026-12-12T12:09:00+0100",
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        }
+      },
+      "to": {
+        "station": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        },
+        "arrival": "2026-12-12T12:42:00+0100",
+        "arrivalTimestamp": 1797075720,
+        "departure": null,
+        "departureTimestamp": null,
+        "delay": 0,
+        "platform": "33",
+        "prognosis": {
+          "platform": null,
+          "arrival": "2026-12-12T12:42:00+0100",
+          "departure": null,
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        }
+      },
+      "duration": "00d00:33:00",
+      "transfers": 0,
+      "service": null,
+      "products": [
+        "S2"
+      ],
+      "capacity1st": 1,
+      "capacity2nd": 2,
+      "sections": [
+        {
+          "journey": {
+            "name": "018246",
+            "category": "S",
+            "subcategory": null,
+            "categoryCode": 5,
+            "number": "2",
+            "operator": "SBB",
+            "to": "Zürich Flughafen",
+            "passList": [
+              {
+                "station": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                },
+                "arrival": null,
+                "arrivalTimestamp": null,
+                "departure": "2026-12-12T12:08:00+0100",
+                "departureTimestamp": 1797073680,
+                "delay": 1,
+                "platform": "3",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": null,
+                  "departure": "2026-12-12T12:09:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503207",
+                  "name": "Richterswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.208377,
+                    "y": 8.707478
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:12:00+0100",
+                "arrivalTimestamp": 1797073920,
+                "departure": "2026-12-12T12:12:00+0100",
+                "departureTimestamp": 1797073920,
+                "delay": 2,
+                "platform": "1",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:13:00+0100",
+                  "departure": "2026-12-12T12:14:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503207",
+                  "name": "Richterswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.208377,
+                    "y": 8.707478
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503206",
+                  "name": "Wädenswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.229304,
+                    "y": 8.675219
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:17:00+0100",
+                "arrivalTimestamp": 1797074220,
+                "departure": "2026-12-12T12:18:00+0100",
+                "departureTimestamp": 1797074280,
+                "delay": 0,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:17:00+0100",
+                  "departure": "2026-12-12T12:18:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503206",
+                  "name": "Wädenswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.229304,
+                    "y": 8.675219
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503204",
+                  "name": "Horgen",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.261485,
+                    "y": 8.596913
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:23:00+0100",
+                "arrivalTimestamp": 1797074580,
+                "departure": "2026-12-12T12:24:00+0100",
+                "departureTimestamp": 1797074640,
+                "delay": 0,
+                "platform": "3",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:23:00+0100",
+                  "departure": "2026-12-12T12:24:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503204",
+                  "name": "Horgen",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.261485,
+                    "y": 8.596913
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503202",
+                  "name": "Thalwil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.29598,
+                    "y": 8.564771
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:28:00+0100",
+                "arrivalTimestamp": 1797074880,
+                "departure": "2026-12-12T12:29:00+0100",
+                "departureTimestamp": 1797074940,
+                "delay": 0,
+                "platform": "6",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:28:00+0100",
+                  "departure": "2026-12-12T12:29:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503202",
+                  "name": "Thalwil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.29598,
+                    "y": 8.564771
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503010",
+                  "name": "Zürich Enge",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.364098,
+                    "y": 8.530824
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:35:00+0100",
+                "arrivalTimestamp": 1797075300,
+                "departure": "2026-12-12T12:36:00+0100",
+                "departureTimestamp": 1797075360,
+                "delay": 0,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:35:00+0100",
+                  "departure": "2026-12-12T12:36:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503010",
+                  "name": "Zürich Enge",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.364098,
+                    "y": 8.530824
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503011",
+                  "name": "Zürich Wiedikon",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.371478,
+                    "y": 8.523485
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:37:00+0100",
+                "arrivalTimestamp": 1797075420,
+                "departure": "2026-12-12T12:37:00+0100",
+                "departureTimestamp": 1797075420,
+                "delay": 2,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:38:00+0100",
+                  "departure": "2026-12-12T12:39:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503011",
+                  "name": "Zürich Wiedikon",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.371478,
+                    "y": 8.523485
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:42:00+0100",
+                "arrivalTimestamp": 1797075720,
+                "departure": null,
+                "departureTimestamp": null,
+                "delay": 0,
+                "platform": "33",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:42:00+0100",
+                  "departure": null,
+                  "capacity1st": null,
+                  "capacity2nd": null
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                }
+              }
+            ],
+            "capacity1st": 1,
+            "capacity2nd": 2,
+            "trip": {
+              "id": ".ojp-91-2-B.1.TA.344.j26",
+              "date": "2026-12-12"
+            }
+          },
+          "walk": null,
+          "departure": {
+            "station": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            },
+            "arrival": null,
+            "arrivalTimestamp": null,
+            "departure": "2026-12-12T12:08:00+0100",
+            "departureTimestamp": 1797073680,
+            "delay": 1,
+            "platform": "3",
+            "prognosis": {
+              "platform": null,
+              "arrival": null,
+              "departure": "2026-12-12T12:09:00+0100",
+              "capacity1st": 1,
+              "capacity2nd": 1
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            }
+          },
+          "arrival": {
+            "station": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            },
+            "arrival": "2026-12-12T12:42:00+0100",
+            "arrivalTimestamp": 1797075720,
+            "departure": null,
+            "departureTimestamp": null,
+            "delay": 0,
+            "platform": "33",
+            "prognosis": {
+              "platform": null,
+              "arrival": "2026-12-12T12:42:00+0100",
+              "departure": null,
+              "capacity1st": null,
+              "capacity2nd": null
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "from": {
+        "station": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        },
+        "arrival": null,
+        "arrivalTimestamp": null,
+        "departure": "2026-12-12T12:19:00+0100",
+        "departureTimestamp": 1797074340,
+        "delay": 0,
+        "platform": "3",
+        "prognosis": {
+          "platform": null,
+          "arrival": null,
+          "departure": "2026-12-12T12:19:00+0100",
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        }
+      },
+      "to": {
+        "station": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        },
+        "arrival": "2026-12-12T12:48:00+0100",
+        "arrivalTimestamp": 1797076080,
+        "departure": null,
+        "departureTimestamp": null,
+        "delay": 0,
+        "platform": "17",
+        "prognosis": {
+          "platform": null,
+          "arrival": "2026-12-12T12:48:00+0100",
+          "departure": null,
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        }
+      },
+      "duration": "00d00:29:00",
+      "transfers": 0,
+      "service": null,
+      "products": [
+        "IR 35"
+      ],
+      "capacity1st": 1,
+      "capacity2nd": 2,
+      "sections": [
+        {
+          "journey": {
+            "name": "002368",
+            "category": "IR",
+            "subcategory": null,
+            "categoryCode": 2,
+            "number": "35",
+            "operator": "SBB",
+            "to": "Bern",
+            "passList": [
+              {
+                "station": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                },
+                "arrival": null,
+                "arrivalTimestamp": null,
+                "departure": "2026-12-12T12:19:00+0100",
+                "departureTimestamp": 1797074340,
+                "delay": 0,
+                "platform": "3",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": null,
+                  "departure": "2026-12-12T12:19:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503206",
+                  "name": "Wädenswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.229304,
+                    "y": 8.675219
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:27:00+0100",
+                "arrivalTimestamp": 1797074820,
+                "departure": "2026-12-12T12:29:00+0100",
+                "departureTimestamp": 1797074940,
+                "delay": 0,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:27:00+0100",
+                  "departure": "2026-12-12T12:29:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503206",
+                  "name": "Wädenswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.229304,
+                    "y": 8.675219
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503202",
+                  "name": "Thalwil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.29598,
+                    "y": 8.564771
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:38:00+0100",
+                "arrivalTimestamp": 1797075480,
+                "departure": "2026-12-12T12:39:00+0100",
+                "departureTimestamp": 1797075540,
+                "delay": 0,
+                "platform": "5",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:38:00+0100",
+                  "departure": "2026-12-12T12:39:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503202",
+                  "name": "Thalwil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.29598,
+                    "y": 8.564771
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:48:00+0100",
+                "arrivalTimestamp": 1797076080,
+                "departure": null,
+                "departureTimestamp": null,
+                "delay": 0,
+                "platform": "17",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:48:00+0100",
+                  "departure": null,
+                  "capacity1st": null,
+                  "capacity2nd": null
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                }
+              }
+            ],
+            "capacity1st": 1,
+            "capacity2nd": 2,
+            "trip": {
+              "id": ".ojp-91-35-B.1.TA.1005.j26",
+              "date": "2026-12-12"
+            }
+          },
+          "walk": null,
+          "departure": {
+            "station": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            },
+            "arrival": null,
+            "arrivalTimestamp": null,
+            "departure": "2026-12-12T12:19:00+0100",
+            "departureTimestamp": 1797074340,
+            "delay": 0,
+            "platform": "3",
+            "prognosis": {
+              "platform": null,
+              "arrival": null,
+              "departure": "2026-12-12T12:19:00+0100",
+              "capacity1st": 1,
+              "capacity2nd": 1
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            }
+          },
+          "arrival": {
+            "station": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            },
+            "arrival": "2026-12-12T12:48:00+0100",
+            "arrivalTimestamp": 1797076080,
+            "departure": null,
+            "departureTimestamp": null,
+            "delay": 0,
+            "platform": "17",
+            "prognosis": {
+              "platform": null,
+              "arrival": "2026-12-12T12:48:00+0100",
+              "departure": null,
+              "capacity1st": null,
+              "capacity2nd": null
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "from": {
+        "station": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        },
+        "arrival": null,
+        "arrivalTimestamp": null,
+        "departure": "2026-12-12T12:22:00+0100",
+        "departureTimestamp": 1797074520,
+        "delay": 0,
+        "platform": "6",
+        "prognosis": {
+          "platform": null,
+          "arrival": null,
+          "departure": "2026-12-12T12:22:00+0100",
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        }
+      },
+      "to": {
+        "station": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        },
+        "arrival": "2026-12-12T13:05:00+0100",
+        "arrivalTimestamp": 1797077100,
+        "departure": null,
+        "departureTimestamp": null,
+        "delay": 0,
+        "platform": "41/42",
+        "prognosis": {
+          "platform": null,
+          "arrival": "2026-12-12T13:05:00+0100",
+          "departure": null,
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        }
+      },
+      "duration": "00d00:43:00",
+      "transfers": 0,
+      "service": null,
+      "products": [
+        "S5"
+      ],
+      "capacity1st": 1,
+      "capacity2nd": 2,
+      "sections": [
+        {
+          "journey": {
+            "name": "018548",
+            "category": "S",
+            "subcategory": null,
+            "categoryCode": 5,
+            "number": "5",
+            "operator": "SBB",
+            "to": "Zug",
+            "passList": [
+              {
+                "station": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                },
+                "arrival": null,
+                "arrivalTimestamp": null,
+                "departure": "2026-12-12T12:22:00+0100",
+                "departureTimestamp": 1797074520,
+                "delay": 0,
+                "platform": "6",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": null,
+                  "departure": "2026-12-12T12:22:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503110",
+                  "name": "Rapperswil SG",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.224888,
+                    "y": 8.816749
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:27:00+0100",
+                "arrivalTimestamp": 1797074820,
+                "departure": "2026-12-12T12:29:00+0100",
+                "departureTimestamp": 1797074940,
+                "delay": 0,
+                "platform": "4",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:27:00+0100",
+                  "departure": "2026-12-12T12:29:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503110",
+                  "name": "Rapperswil SG",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.224888,
+                    "y": 8.816749
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503120",
+                  "name": "Jona",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.230976,
+                    "y": 8.834616
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:31:00+0100",
+                "arrivalTimestamp": 1797075060,
+                "departure": "2026-12-12T12:31:00+0100",
+                "departureTimestamp": 1797075060,
+                "delay": 1,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:31:00+0100",
+                  "departure": "2026-12-12T12:32:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503120",
+                  "name": "Jona",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.230976,
+                    "y": 8.834616
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503121",
+                  "name": "Rüti ZH",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.260485,
+                    "y": 8.854083
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:36:00+0100",
+                "arrivalTimestamp": 1797075360,
+                "departure": "2026-12-12T12:36:00+0100",
+                "departureTimestamp": 1797075360,
+                "delay": 1,
+                "platform": "1",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:36:00+0100",
+                  "departure": "2026-12-12T12:37:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503121",
+                  "name": "Rüti ZH",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.260485,
+                    "y": 8.854083
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503122",
+                  "name": "Bubikon",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.270842,
+                    "y": 8.822714
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:39:00+0100",
+                "arrivalTimestamp": 1797075540,
+                "departure": "2026-12-12T12:39:00+0100",
+                "departureTimestamp": 1797075540,
+                "delay": 1,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:39:00+0100",
+                  "departure": "2026-12-12T12:40:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503122",
+                  "name": "Bubikon",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.270842,
+                    "y": 8.822714
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503123",
+                  "name": "Wetzikon ZH",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.31803,
+                    "y": 8.792288
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:44:00+0100",
+                "arrivalTimestamp": 1797075840,
+                "departure": "2026-12-12T12:45:00+0100",
+                "departureTimestamp": 1797075900,
+                "delay": 0,
+                "platform": "5",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:44:00+0100",
+                  "departure": "2026-12-12T12:45:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503123",
+                  "name": "Wetzikon ZH",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.31803,
+                    "y": 8.792288
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503125",
+                  "name": "Uster",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.35037,
+                    "y": 8.718707
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:50:00+0100",
+                "arrivalTimestamp": 1797076200,
+                "departure": "2026-12-12T12:51:00+0100",
+                "departureTimestamp": 1797076260,
+                "delay": 0,
+                "platform": "1",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:50:00+0100",
+                  "departure": "2026-12-12T12:51:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503125",
+                  "name": "Uster",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.35037,
+                    "y": 8.718707
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503003",
+                  "name": "Zürich Stadelhofen",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.366611,
+                    "y": 8.548485
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T13:02:00+0100",
+                "arrivalTimestamp": 1797076920,
+                "departure": "2026-12-12T13:02:00+0100",
+                "departureTimestamp": 1797076920,
+                "delay": 1,
+                "platform": "1",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T13:02:00+0100",
+                  "departure": "2026-12-12T13:03:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503003",
+                  "name": "Zürich Stadelhofen",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.366611,
+                    "y": 8.548485
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T13:05:00+0100",
+                "arrivalTimestamp": 1797077100,
+                "departure": null,
+                "departureTimestamp": null,
+                "delay": 0,
+                "platform": "41/42",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T13:05:00+0100",
+                  "departure": null,
+                  "capacity1st": null,
+                  "capacity2nd": null
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                }
+              }
+            ],
+            "capacity1st": 1,
+            "capacity2nd": 2,
+            "trip": {
+              "id": ".ojp-91-5-C.1.TA.1476.j26",
+              "date": "2026-12-12"
+            }
+          },
+          "walk": null,
+          "departure": {
+            "station": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            },
+            "arrival": null,
+            "arrivalTimestamp": null,
+            "departure": "2026-12-12T12:22:00+0100",
+            "departureTimestamp": 1797074520,
+            "delay": 0,
+            "platform": "6",
+            "prognosis": {
+              "platform": null,
+              "arrival": null,
+              "departure": "2026-12-12T12:22:00+0100",
+              "capacity1st": 1,
+              "capacity2nd": 1
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            }
+          },
+          "arrival": {
+            "station": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            },
+            "arrival": "2026-12-12T13:05:00+0100",
+            "arrivalTimestamp": 1797077100,
+            "departure": null,
+            "departureTimestamp": null,
+            "delay": 0,
+            "platform": "41/42",
+            "prognosis": {
+              "platform": null,
+              "arrival": "2026-12-12T13:05:00+0100",
+              "departure": null,
+              "capacity1st": null,
+              "capacity2nd": null
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "from": {
+        "station": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        },
+        "arrival": null,
+        "arrivalTimestamp": null,
+        "departure": "2026-12-12T12:38:00+0100",
+        "departureTimestamp": 1797075480,
+        "delay": 0,
+        "platform": "3",
+        "prognosis": {
+          "platform": null,
+          "arrival": null,
+          "departure": "2026-12-12T12:38:00+0100",
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503209",
+          "name": "Pfäffikon SZ",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.203,
+            "y": 8.77813
+          },
+          "distance": null
+        }
+      },
+      "to": {
+        "station": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        },
+        "arrival": "2026-12-12T13:12:00+0100",
+        "arrivalTimestamp": 1797077520,
+        "departure": null,
+        "departureTimestamp": null,
+        "delay": 0,
+        "platform": "34",
+        "prognosis": {
+          "platform": null,
+          "arrival": "2026-12-12T13:12:00+0100",
+          "departure": null,
+          "capacity1st": null,
+          "capacity2nd": null
+        },
+        "realtimeAvailability": null,
+        "location": {
+          "id": "8503000",
+          "name": "Zürich HB",
+          "score": null,
+          "coordinate": {
+            "type": "WGS84",
+            "x": 47.378176,
+            "y": 8.540212
+          },
+          "distance": null
+        }
+      },
+      "duration": "00d00:34:00",
+      "transfers": 0,
+      "service": null,
+      "products": [
+        "S2"
+      ],
+      "capacity1st": 1,
+      "capacity2nd": 2,
+      "sections": [
+        {
+          "journey": {
+            "name": "018248",
+            "category": "S",
+            "subcategory": null,
+            "categoryCode": 5,
+            "number": "2",
+            "operator": "SBB",
+            "to": "Zürich Flughafen",
+            "passList": [
+              {
+                "station": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                },
+                "arrival": null,
+                "arrivalTimestamp": null,
+                "departure": "2026-12-12T12:38:00+0100",
+                "departureTimestamp": 1797075480,
+                "delay": 0,
+                "platform": "3",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": null,
+                  "departure": "2026-12-12T12:38:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503209",
+                  "name": "Pfäffikon SZ",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.203,
+                    "y": 8.77813
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503207",
+                  "name": "Richterswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.208377,
+                    "y": 8.707478
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:42:00+0100",
+                "arrivalTimestamp": 1797075720,
+                "departure": "2026-12-12T12:42:00+0100",
+                "departureTimestamp": 1797075720,
+                "delay": 2,
+                "platform": "1",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:43:00+0100",
+                  "departure": "2026-12-12T12:44:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 1
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503207",
+                  "name": "Richterswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.208377,
+                    "y": 8.707478
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503206",
+                  "name": "Wädenswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.229304,
+                    "y": 8.675219
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:47:00+0100",
+                "arrivalTimestamp": 1797076020,
+                "departure": "2026-12-12T12:48:00+0100",
+                "departureTimestamp": 1797076080,
+                "delay": 0,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:47:00+0100",
+                  "departure": "2026-12-12T12:48:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503206",
+                  "name": "Wädenswil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.229304,
+                    "y": 8.675219
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503204",
+                  "name": "Horgen",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.261485,
+                    "y": 8.596913
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:53:00+0100",
+                "arrivalTimestamp": 1797076380,
+                "departure": "2026-12-12T12:54:00+0100",
+                "departureTimestamp": 1797076440,
+                "delay": 0,
+                "platform": "3",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:53:00+0100",
+                  "departure": "2026-12-12T12:54:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503204",
+                  "name": "Horgen",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.261485,
+                    "y": 8.596913
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503202",
+                  "name": "Thalwil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.29598,
+                    "y": 8.564771
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T12:58:00+0100",
+                "arrivalTimestamp": 1797076680,
+                "departure": "2026-12-12T12:59:00+0100",
+                "departureTimestamp": 1797076740,
+                "delay": 0,
+                "platform": "6",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T12:58:00+0100",
+                  "departure": "2026-12-12T12:59:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503202",
+                  "name": "Thalwil",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.29598,
+                    "y": 8.564771
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503010",
+                  "name": "Zürich Enge",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.364098,
+                    "y": 8.530824
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T13:05:00+0100",
+                "arrivalTimestamp": 1797077100,
+                "departure": "2026-12-12T13:06:00+0100",
+                "departureTimestamp": 1797077160,
+                "delay": 0,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T13:05:00+0100",
+                  "departure": "2026-12-12T13:06:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503010",
+                  "name": "Zürich Enge",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.364098,
+                    "y": 8.530824
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503011",
+                  "name": "Zürich Wiedikon",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.371478,
+                    "y": 8.523485
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T13:07:00+0100",
+                "arrivalTimestamp": 1797077220,
+                "departure": "2026-12-12T13:07:00+0100",
+                "departureTimestamp": 1797077220,
+                "delay": 2,
+                "platform": "2",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T13:08:00+0100",
+                  "departure": "2026-12-12T13:09:00+0100",
+                  "capacity1st": 1,
+                  "capacity2nd": 2
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503011",
+                  "name": "Zürich Wiedikon",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.371478,
+                    "y": 8.523485
+                  },
+                  "distance": null
+                }
+              },
+              {
+                "station": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                },
+                "arrival": "2026-12-12T13:12:00+0100",
+                "arrivalTimestamp": 1797077520,
+                "departure": null,
+                "departureTimestamp": null,
+                "delay": 0,
+                "platform": "34",
+                "prognosis": {
+                  "platform": null,
+                  "arrival": "2026-12-12T13:12:00+0100",
+                  "departure": null,
+                  "capacity1st": null,
+                  "capacity2nd": null
+                },
+                "realtimeAvailability": null,
+                "location": {
+                  "id": "8503000",
+                  "name": "Zürich HB",
+                  "score": null,
+                  "coordinate": {
+                    "type": "WGS84",
+                    "x": 47.378176,
+                    "y": 8.540212
+                  },
+                  "distance": null
+                }
+              }
+            ],
+            "capacity1st": 1,
+            "capacity2nd": 2,
+            "trip": {
+              "id": ".ojp-91-2-B.1.TA.248.j26",
+              "date": "2026-12-12"
+            }
+          },
+          "walk": null,
+          "departure": {
+            "station": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            },
+            "arrival": null,
+            "arrivalTimestamp": null,
+            "departure": "2026-12-12T12:38:00+0100",
+            "departureTimestamp": 1797075480,
+            "delay": 0,
+            "platform": "3",
+            "prognosis": {
+              "platform": null,
+              "arrival": null,
+              "departure": "2026-12-12T12:38:00+0100",
+              "capacity1st": 1,
+              "capacity2nd": 1
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503209",
+              "name": "Pfäffikon SZ",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.203,
+                "y": 8.77813
+              },
+              "distance": null
+            }
+          },
+          "arrival": {
+            "station": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            },
+            "arrival": "2026-12-12T13:12:00+0100",
+            "arrivalTimestamp": 1797077520,
+            "departure": null,
+            "departureTimestamp": null,
+            "delay": 0,
+            "platform": "34",
+            "prognosis": {
+              "platform": null,
+              "arrival": "2026-12-12T13:12:00+0100",
+              "departure": null,
+              "capacity1st": null,
+              "capacity2nd": null
+            },
+            "realtimeAvailability": null,
+            "location": {
+              "id": "8503000",
+              "name": "Zürich HB",
+              "score": null,
+              "coordinate": {
+                "type": "WGS84",
+                "x": 47.378176,
+                "y": 8.540212
+              },
+              "distance": null
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "from": {
+    "id": "8503209",
+    "name": "Pfäffikon SZ",
+    "score": null,
+    "coordinate": {
+      "type": "WGS84",
+      "x": 47.203,
+      "y": 8.77813
+    },
+    "distance": null
+  },
+  "to": {
+    "id": "8503000",
+    "name": "Zürich HB",
+    "score": null,
+    "coordinate": {
+      "type": "WGS84",
+      "x": 47.378176,
+      "y": 8.540212
+    },
+    "distance": null
+  },
+  "stations": {
+    "from": [
+      {
+        "id": "8503209",
+        "name": "Pfäffikon SZ",
+        "score": null,
+        "coordinate": {
+          "type": "WGS84",
+          "x": 47.203,
+          "y": 8.77813
+        },
+        "distance": null
+      }
+    ],
+    "to": [
+      {
+        "id": "8503000",
+        "name": "Zürich HB",
+        "score": null,
+        "coordinate": {
+          "type": "WGS84",
+          "x": 47.378176,
+          "y": 8.540212
+        },
+        "distance": null
+      }
+    ]
+  }
+}

@@ -7,6 +7,19 @@ public sealed class ConnectionTests
     private static readonly TimeSpan DelayThreshold = TimeSpan.FromMinutes(5);
 
     [Fact]
+    public void ExpectedArrival_ArrivalDelayIsNull_ReturnsNull()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = null };
+
+        // Act
+        DateTimeOffset? expectedArrival = connection.ExpectedArrival;
+
+        // Assert
+        Assert.Null(expectedArrival);
+    }
+
+    [Fact]
     public void ExpectedDeparture_DepartureDelayIsNull_ReturnsNull()
     {
         // Arrange
@@ -15,7 +28,7 @@ public sealed class ConnectionTests
         // Act
         DateTimeOffset? expectedDeparture = connection.ExpectedDeparture;
 
-        //Assert
+        // Assert
         Assert.Null(expectedDeparture);
     }
 
@@ -77,19 +90,20 @@ public sealed class ConnectionTests
         Assert.Equal("delayThreshold", exception.ParamName);
     }
 
-    private static Connection CreateValidConnection() 
+    private static Connection CreateValidConnection()
     {
         Station fromStation = new Station("8503209", "Pfäffikon SZ");
         Station toStation = new Station("8503000", "Zürich HB");
         DateTimeOffset plannedDeparture = new(2026, 11, 23, 7, 19, 0, TimeSpan.FromHours(1));
         DateTimeOffset plannedArrival = new(2026, 11, 23, 8, 19, 0, TimeSpan.FromHours(1));
         return new Connection(
-            fromStation, 
-            toStation, 
-            plannedDeparture, 
-            plannedArrival, 
-            TimeSpan.Zero, 
-            "3", 
+            fromStation,
+            toStation,
+            plannedDeparture,
+            plannedArrival,
+            DepartureDelay: TimeSpan.Zero,
+            ArrivalDelay: TimeSpan.Zero,
+            "3",
             "S3"
             );
     }

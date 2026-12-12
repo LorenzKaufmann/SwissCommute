@@ -6,10 +6,13 @@ public sealed record Connection(
     DateTimeOffset PlannedDeparture,
     DateTimeOffset PlannedArrival,
     TimeSpan? DepartureDelay,
+    TimeSpan? ArrivalDelay,
     string? Platform,
     string? Line)
 {
     public DateTimeOffset? ExpectedDeparture => PlannedDeparture + DepartureDelay;
+    
+    public DateTimeOffset? ExpectedArrival => PlannedArrival + ArrivalDelay;
 
     public DelayStatus GetDepartureDelayStatus(TimeSpan delayThreshold)
     {

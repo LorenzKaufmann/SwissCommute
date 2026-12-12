@@ -126,7 +126,8 @@ public sealed class RouteTests
             ToStation,
             plannedDeparture,
             plannedArrival,
-            TimeSpan.Zero,
+            DepartureDelay: TimeSpan.Zero,
+            ArrivalDelay: TimeSpan.Zero,
             "3",
             "S3"
             );
