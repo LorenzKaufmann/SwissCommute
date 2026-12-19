@@ -7,6 +7,155 @@ public sealed class ConnectionTests
     private static readonly TimeSpan DelayThreshold = TimeSpan.FromMinutes(5);
 
     [Fact]
+    public void FindAlternative_OnlyCandidateIsConnectionItself_ReturnsNull()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        IReadOnlyList<Connection> candidates = [connection];
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Null(alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_ConnectionArrivalDelayNull_ReturnsNull()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = null };
+        // planned arrival 08:09, on time
+        Connection earlierCandidate = CreateValidConnection() with { PlannedArrival = connection.PlannedArrival - TimeSpan.FromMinutes(10) };
+        IReadOnlyList<Connection> candidates = [earlierCandidate];
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Null(alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_CandidateArrivalDelayNull_ReturnsNull()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        // planned arrival 08:19, no real-time data (own train: 08:39)
+        Connection noDelayDataCandidate = CreateValidConnection() with
+        {
+            ArrivalDelay = null
+        };
+        IReadOnlyList<Connection> candidates = [noDelayDataCandidate];
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Null(alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_EarlierPlannedArrivalArrivesLater_ReturnsNull()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        // planned arrival 08:25, expected arrival 08:40 (own train: 08:39)
+        Connection earlierPlannedArrivalCandidate = CreateValidConnection() with 
+        { 
+            PlannedArrival = connection.PlannedArrival + TimeSpan.FromMinutes(6), 
+            ArrivalDelay = TimeSpan.FromMinutes(15) 
+        };
+        IReadOnlyList<Connection> candidates = [earlierPlannedArrivalCandidate];
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Null(alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_EarlierDepartureArrivesLater_ReturnsEarliestArrival()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        // departs 07:19, arrives 08:35
+        Connection earlierDepartureCandidate = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(16) };
+        // departs 07:24, arrives 08:30
+        Connection earlierArrivalCandidate = CreateValidConnection() with { DepartureDelay = TimeSpan.FromMinutes(5), ArrivalDelay = TimeSpan.FromMinutes(11) };
+        // the best candidate is deliberately last
+        IReadOnlyList<Connection> candidates = [earlierDepartureCandidate, earlierArrivalCandidate];
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Same(earlierArrivalCandidate, alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_MultipleCandidatesArriveEarlier_ReturnsEarliestArrival()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        Connection earlierCandidate = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(16) };
+        Connection earliestCandidate = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(11) };
+        // the best candidate is deliberately last
+        IReadOnlyList<Connection> candidates = [earlierCandidate, earliestCandidate];
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Same(earliestCandidate, alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_CandidateArrivesSameMinute_ReturnsNull()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        Connection candidate = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        IReadOnlyList<Connection> candidates = [candidate];
+        
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+        
+        // Assert
+        Assert.Null(alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_CandidateArrivesOneMinuteEarlier_ReturnsCandidate()
+    {
+        // Arrange
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+        Connection candidate = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(19) };
+        IReadOnlyList<Connection> candidates = [candidate];
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Same(candidate, alternative);
+    }
+
+    [Fact]
+    public void FindAlternative_NoCandidates_ReturnsNull()
+    {
+        // Arrange
+        IReadOnlyList<Connection> candidates = [];
+        Connection connection = CreateValidConnection() with { ArrivalDelay = TimeSpan.FromMinutes(20) };
+
+        // Act
+        Connection? alternative = connection.FindAlternative(candidates);
+
+        // Assert
+        Assert.Null(alternative);
+    }
+
+    [Fact]
     public void ExpectedArrival_ArrivalDelayIsNull_ReturnsNull()
     {
         // Arrange

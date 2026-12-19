@@ -30,4 +30,11 @@ public sealed record Connection(
 
         return DelayStatus.OnTime;
     }
+
+    public Connection? FindAlternative(IReadOnlyList<Connection> candidates)
+    {
+        return candidates
+            .Where(candidate => candidate.ExpectedArrival < ExpectedArrival)
+            .MinBy(candidate => candidate.ExpectedArrival);
+    }
 }
