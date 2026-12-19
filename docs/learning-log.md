@@ -538,3 +538,63 @@ Tests see internals via `InternalsVisibleTo`.
 | Own finding: waiting time across the DST switch | "At 01:50 in March, a train at 03:00 looks like a one-hour wait, but it is 20 minutes" | 🟢 Rule: calculate with points in time, display in local time (relevant for 8c). |
 
 **Open points to revisit:** DST asymmetry in own words without help, "calculate with points in time, display in local time" in 8c.
+
+## 2026-12-12 / 12-13 – Step 8c (part 1): Arrival delay and design of the alternative
+
+**Topics:** API exploration with real data, refactoring vs feature commits, partial staging and stash, named arguments, decoys, mutation testing to find redundant tests, design of FindAlternative
+
+**Repetition:**
+
+| Question / topic | Lorenz's answer | Assessment |
+|---|---|---|
+| Conversion direction and DST, without help | "Every instant has exactly one Swiss time; the other way the conversion can fail or give two times" | 🟢 Also challenged it himself (timetables avoid 02:00–03:00, validate input) and understood: night trains run in those nights, the route is user input, the robust direction costs nothing extra. |
+| Precondition of FindAlternative | "The data must fit together" | 🟡 Concrete risk: a re-polled, smaller delay makes the own train an alternative to itself. |
+| `==` on `Connection` records | Answered for `Station` (name vs ID) | 🟡 For a connection the delays change over time; identity = planned departure + stations. |
+
+**Arrival delay (12-12):**
+
+| Question / topic | Lorenz's answer | Assessment |
+|---|---|---|
+| Earliest departure or earliest arrival? | Changed to earliest arrival: "the commuter has to be at work on time" | 🟢 Real data: travel times of 29 vs 43 minutes for the same route. |
+| How to get the arrival delay? | Chose to extend the model correctly instead of an approximation, "for the user's trust" | 🟢 |
+| API exploration | Recorded real responses himself | 🟢 Found: `delay` at a stop is the departure delay; departure +1 / arrival 0 in real data; `0` vs `null` confirmed; `realtimeAvailability` always null. |
+| Rename everything named `Delay`? | First "everything that touched delay" | 🟢 after review: only the Core property; the DTO mirrors the JSON field and stays. |
+| Optional or required parameter | Considered both, chose required + named arguments | 🟢 Linked to ADR 007 (silent defaults). |
+| TDD step size | Implemented the full mapping at once again | 🟡 Same pattern as in 8a; compensated with mutation checks. |
+| Mutation checks | Predicted 7 red tests for swapped arguments correctly | 🟢 First tried a mutation that did not compile → a mutation must compile. |
+| Expected values in tests | Computed them with `AddMinutes` at first | 🟢 after review: literal values from the API prognosis. |
+| Redundant test | Proved with a targeted mutation that the mapper test already covers it, then deleted it | 🟢 Evidence-based decision. |
+| One commit per concern | Split refactor / test / feat; used partial staging and `git stash --keep-index` to verify the test commit builds on its own | 🟢 Staged the wrong test first. |
+
+**Design and first tests (12-13):**
+
+| Question / topic | Lorenz's answer | Assessment |
+|---|---|---|
+| Rule for the alternative | Only candidates with real-time data that arrive strictly earlier; earliest arrival wins | 🟢 Understood that "strictly earlier" excludes the own train automatically. |
+| Test list | Results correct; needed help to name the wrong implementation each case catches | 🟢 Nine cases with a reason each. |
+| First test | Used `TheoryData` + string switch for a single case and mixed two reasons for `null` | 🟢 after review: start with a plain `[Fact]`; one difference per test. |
+| `Assert.Same` vs `Assert.Equal` | "`Equal` compares records by value, `Same` checks the object" | 🟢 |
+
+**Open points to revisit:** TDD step size, preconditions of a method, identity of a train vs value equality of records.
+
+## 2026-12-19 – Step 8c (part 2): FindAlternative
+
+**Topics:** TDD rhythm, LINQ (`Where`, `MinBy`, deferred execution), lifted operators, complexity, deliberate vs accidental test coverage, ADR scope
+
+| Question / topic | Lorenz's answer | Assessment |
+|---|---|---|
+| `x < y` with a `null` side | "false" | 🟢 Understood the consequence: missing real-time data is handled without extra code. |
+| TDD steps | `return null` → `FirstOrDefault()` → filter with `<` → `MinBy`, each forced by a test | 🟢 Much smoother than in 8a. |
+| Predictions before running tests | Correct for every step, incl. a second test turning red in a mutation | 🟢 |
+| What does `MinBy` return for no match? | "An empty list" | 🟡 `Where` returns an empty sequence, `MinBy` returns `null` (for reference types; throws for value types). |
+| Complexity of `Where` + `MinBy` | "O(2n)" | 🟡 Constants are dropped: O(n). Deferred execution: a single pass. `OrderBy` would be O(n log n) – answered correctly. |
+| Is test 5 redundant? | "No, it shows explicitly that departure does not matter" | 🟢 Rule: a test is redundant only if another one catches the same bug on purpose, not by accident. |
+| Departure vs arrival properties | Set `PlannedDeparture`/`DepartureDelay` instead of the arrival ones | 🟡 Old open point (since step 2): read the property name aloud. |
+| One reason per test | Self-exclusion test first had `ArrivalDelay = null` | 🟢 after review: two reasons for `null` in one test. |
+| Copied comments | Wrong comments after copying tests (twice) | 🟡 Check comments when copying. |
+| Interview: one question, one answer | First answer covered all rules at once | 🟡 Answer exactly the question; keep the rest for follow-ups. Asked a clarifying question when unsure – good. |
+| Interview: claims about data | "Real data confirmed trains without real-time data" | 🟡 Not observed in live responses; never claim what the data did not show. |
+| ADR scope | "That is 20 decisions in one ADR again" | 🟢 Good objection: record only what a developer would ask "why?" about. ADR 010 is short and focused. |
+| `git diff` before committing | A stray edit in ADR 008 had been on the remote for a week | 🟡 Found by reading the whole file; `git log -S` finds the commit that introduced a string. |
+
+**Open points to revisit:** departure vs arrival mix-up, `Where` vs `MinBy` return values, Big-O without constants, answering exactly the question asked.
